@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- On Linux a running watcher re-executes after `./install.sh` rebuilds the
+  binary. `current_exe()` named the unlinked image `<path> (deleted)`, so the
+  upgrade check never saw the new file and the watcher kept the old code.
 - A Codex pane with no Herdr session id binds to its rollout again on Codex
   0.175, which writes the rollout only at the first turn or `/model`. The
   match now uses the thread's creation time from the `session_meta` payload
